@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instrucciones de Evaluación – Clase 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F7F2E8;
+    font-family: 'Montserrat', sans-serif;
+    color: #0F2747;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: #0F2747;
+    padding: 52px 40px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(201,163,78,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(201,163,78,0.05);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,163,78,0.15);
+    border: 1px solid rgba(201,163,78,0.4);
+    color: #C9A34E;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #F7F2E8;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 .clip-icon {
+    display: inline-block;
+    margin-right: 10px;
+    opacity: 0.85;
+  }
+  .hero-sub {
+    color: rgba(247,242,232,0.6);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #C9A34E, transparent);
+    margin: 16px auto 0;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 28px 60px;
+  }
+
+  /* CLASE HEADER */
+  .clase-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .clase-chip {
+    background: #0F2747;
+    color: #C9A34E;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+  }
+  .clase-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0F2747;
+    font-style: italic;
+  }
+
+  /* SECTION */
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(15,39,71,0.06);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px 16px;
+    border-bottom: 1px solid rgba(15,39,71,0.06);
+  }
+  .part-badge {
+    background: #0F2747;
+    color: #C9A34E;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .part-badge.gold {
+    background: #C9A34E;
+    color: #fff;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0F2747;
+  }
+  .section-separator {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,163,78,0.5), transparent);
+    min-width: 20px;
+  }
+
+  .section-body { padding: 22px 24px 24px; }
+
+  /* RULES LIST */
+  .rules-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .rules-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    background: #F7F2E8;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #0F2747;
+  }
+  .rule-num {
+    width: 26px; height: 26px;
+    min-width: 26px;
+    background: #0F2747;
+    color: #C9A34E;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    margin-top: 1px;
+  }
+  .rules-list li strong { color: #0F2747; font-weight: 600; }
+
+  /* TIMER CHIP */
+  .timer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15,39,71,0.07);
+    border: 1px solid rgba(15,39,71,0.12);
+    color: #4B5563;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 18px;
+  }
+  .timer-chip::before {
+    content: '◷';
+    font-size: 13px;
+    color: #C9A34E;
+  }
+
+  /* ELEMENTS GRID */
+  .elements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .element-card {
+    background: #F7F2E8;
+    border-radius: 8px;
+    padding: 16px 16px 14px;
+    border-left: 3px solid #C9A34E;
+  }
+  .element-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #C9A34E;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .element-icon { font-size: 13px; }
+  .element-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0F2747;
+    margin-bottom: 4px;
+  }
+  .element-desc {
+    font-size: 12px;
+    color: #4B5563;
+    line-height: 1.55;
+  }
+  .element-desc em {
+    font-style: normal;
+    font-weight: 600;
+    color: #0F2747;
+  }
+
+  /* OPEN CASE TEXT */
+  .case-box {
+    background: rgba(201,163,78,0.08);
+    border: 1px solid rgba(201,163,78,0.25);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #0F2747;
+  }
+  .case-box strong { color: #0F2747; font-weight: 600; }
+  .case-box .case-pregunta {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201,163,78,0.25);
+    font-size: 13px;
+    color: #4B5563;
+    line-height: 1.65;
+  }
+  .case-icon {
+    font-size: 13px;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* RUBRICA TABLE */
+  .rubric-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .rubric-table tr { border-bottom: 1px solid rgba(15,39,71,0.06); }
+  .rubric-table tr:last-child { border-bottom: none; }
+  .rubric-table td {
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    vertical-align: middle;
+  }
+  .score-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .score-5 { background: #0F2747; color: #F7F2E8; }
+  .score-4 { background: #2D6A4F; color: #F7F2E8; }
+  .score-3 { background: #C9A34E; color: #fff; }
+  .score-2 { background: #C97D2E; color: #fff; }
+  .score-1 { background: #C0392B; color: #fff; }
+  .score-0 { background: #4B5563; color: #fff; }
+  .rubric-score-col { width: 52px; }
+  .rubric-desc { color: #0F2747; }
+  .rubric-desc span { font-weight: 600; color: #0F2747; }
+
+  .rubric-row { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(15,39,71,0.06); }
+  .rubric-row:last-child { border-bottom: none; }
+  .rubric-row-text { font-size: 13px; color: #0F2747; line-height: 1.55; padding-top: 5px; }
+
+  /* CRITERIA SECTION */
+  .criteria-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #0F2747;
+  }
+  .criteria-badge {
+    background: #C9A34E;
+    color: #0F2747;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .criteria-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: #F7F2E8;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* FINAL NOTE */
+  .final-card {
+    background: #0F2747;
+    border-radius: 12px;
+    padding: 36px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 28px;
+  }
+  .final-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    color: rgba(201,163,78,0.06);
+    position: absolute;
+    top: -40px; left: 10px;
+    line-height: 1;
+  }
+  .final-rec {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #C9A34E;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .final-rec::before, .final-rec::after {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: rgba(201,163,78,0.5);
+  }
+  .final-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #F7F2E8;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .final-body {
+    font-size: 13px;
+    color: rgba(247,242,232,0.65);
+    line-height: 1.65;
+    max-width: 460px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+  .final-body strong { color: #C9A34E; font-weight: 600; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px 28px 36px;
+    font-size: 11px;
+    color: rgba(15,39,71,0.35);
+    letter-spacing: 1px;
+    font-weight: 400;
+  }
+  .footer span { margin: 0 12px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 34px; }
+    .elements-grid { grid-template-columns: 1fr; }
+    .content { padding: 24px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Liderazgo · Evaluación</div>
+  <h1><span class="clip-icon">📋</span>Instrucciones de<br>Evaluación</h1>
+  <p class="hero-sub">Lee cuidadosamente cada sección antes de responder</p>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="content">
+
+  <!-- CLASE LABEL -->
+  <div class="clase-label">
+    <span class="clase-chip">Clase 2</span>
+    <span class="clase-titulo">Mi historia familiar y mi identidad</span>
+  </div>
+
+  <!-- PARTE 1 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="part-badge">● PARTE 1</span>
+      <span class="section-title">Selección múltiple — 1 punto por pregunta</span>
+      <div class="section-separator"></div>
+    </div>
+    <div class="section-body">
+      <ul class="rules-list">
+        <li>
+          <span class="rule-num">1</span>
+          <span>Lee cada pregunta con atención antes de responder.</span>
+        </li>
+        <li>
+          <span class="rule-num">2</span>
+          <span>Marca <strong>una sola opción</strong> (A, B, C o D) por pregunta.</span>
+        </li>
+        <li>
+          <span class="rule-num">3</span>
+          <span>Solo <strong>una respuesta es correcta</strong> por pregunta.</span>
+        </li>
+        <li>
+          <span class="rule-num">4</span>
+          <span>Cada pregunta vale <strong>1 punto</strong>. Total: <strong>5 puntos</strong>.</span>
+        </li>
+        <li>
+          <span class="rule-num">5</span>
+          <span>No se permiten respuestas múltiples ni tachones.</span>
+        </li>
+      </ul>
+      <div class="timer-chip">Tiempo sugerido: 10–15 minutos</div>
+    </div>
+  </div>
+
+  <!-- PARTE 2 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="part-badge gold">● PARTE 2</span>
+      <span class="section-title">Caso práctico abierto — 0 a 5 puntos</span>
+      <div class="section-separator"></div>
+    </div>
+    <div class="section-body">
+
+      <!-- Situación -->
+      <div class="case-box">
+        <strong><span class="case-icon">📌</span>Situación:</strong><br>
+        Te das cuenta de que, cuando alguien te corrige o te contradice, reaccionas cerrándote o poniéndote a la defensiva. Reconoces que ese patrón lo viste muchas veces en tu historia familiar o en las personas que más te formaron.
+        <div class="case-pregunta">
+          <strong>Pregunta:</strong> En 4 a 6 líneas, explica: ¿qué patrón identificas?, ¿cómo te afecta hoy?, y ¿qué decisión concreta quieres empezar a tomar para responder distinto?
+        </div>
+      </div>
+
+      <!-- Instrucción -->
+      <p style="font-size:13px; color:#4B5563; margin-bottom:16px; line-height:1.6;">
+        Tu respuesta debe incluir los <strong style="color:#0F2747;">tres elementos</strong> siguientes:
+      </p>
+
+      <!-- Elements grid -->
+      <div class="elements-grid">
+        <div class="element-card">
+          <div class="element-label"><span class="element-icon">🔍</span>Elemento 1</div>
+          <div class="element-title">Patrón identificado</div>
+          <div class="element-desc">Describe qué conducta o reacción reconoces, <em>sin culpar</em> a nadie.</div>
+        </div>
+        <div class="element-card">
+          <div class="element-label"><span class="element-icon">🎯</span>Elemento 2</div>
+          <div class="element-title">Efecto actual</div>
+          <div class="element-desc">Explica <em>cómo ese patrón</em> se nota hoy en tu vida o en tus relaciones.</div>
+        </div>
+        <div class="element-card" style="grid-column: 1 / -1;">
+          <div class="element-label"><span class="element-icon">✦</span>Elemento 3</div>
+          <div class="element-title">Decisión concreta</div>
+          <div class="element-desc">Propón <em>qué harás diferente</em> y cuándo. No es una intención vaga: es una acción con dirección.</div>
+        </div>
+      </div>
+
+      <div class="timer-chip">Tiempo sugerido: 10 minutos</div>
+    </div>
+  </div>
+
+  <!-- CRITERIOS -->
+  <div class="section">
+    <div class="criteria-header">
+      <span class="criteria-badge">✦ CRITERIOS</span>
+      <span class="criteria-title">Evaluación del caso práctico (0–5 puntos)</span>
+    </div>
+    <div class="section-body" style="padding: 20px 24px;">
+
+      <div class="rubric-row">
+        <div class="score-dot score-5">5</div>
+        <div class="rubric-row-text">Identifica claramente el patrón, explica su efecto actual y propone una <span style="font-weight:600;">decisión concreta y realista</span>. Tono honesto y constructivo.</div>
+      </div>
+      <div class="rubric-row">
+        <div class="score-dot score-4">4</div>
+        <div class="rubric-row-text">Bien logrado. Falta precisión en el efecto actual <span style="font-weight:600;">o</span> en la decisión concreta.</div>
+      </div>
+      <div class="rubric-row">
+        <div class="score-dot score-3">3</div>
+        <div class="rubric-row-text">Intención correcta pero respuesta general. El patrón se nombra, pero la decisión es vaga.</div>
+      </div>
+      <div class="rubric-row">
+        <div class="score-dot score-2">2</div>
+        <div class="rubric-row-text">Reconoce el patrón pero <span style="font-weight:600;">no propone un cambio claro</span>, o la respuesta culpa y no lidera.</div>
+      </div>
+      <div class="rubric-row">
+        <div class="score-dot score-1">1</div>
+        <div class="rubric-row-text">Respuesta confusa, defensiva o irrelevante. No demuestra liderazgo personal.</div>
+      </div>
+      <div class="rubric-row">
+        <div class="score-dot score-0">0</div>
+        <div class="rubric-row-text">No responde.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RECOMENDACIÓN FINAL -->
+  <div class="final-card">
+    <div class="final-rec">Recomendación final</div>
+    <div class="final-quote">"Antes de entregar, pregúntate:<br>¿Esta respuesta lidera o reacciona?"</div>
+    <p class="final-body">
+      La identidad no se demuestra contando tu historia, sino en <strong>lo que decides hacer con ella</strong>.
+    </p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>Liderazgo</span>·<span>Clase 2 · Evaluación</span>·<span>Material educativo interactivo</span>
+</div>
+
+</body>
+</html>
